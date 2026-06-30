@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon espace HELMo - Tableau de bord</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f7; min-height: 100vh; }
+
+  /* HEADER */
+  header {
+    background: #1a1f3a;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 80px;
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .logo-icon {
+    width: 56px; height: 56px; background: white;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    padding: 4px; flex-shrink: 0;
+  }
+  .helmo-back { color: #aab0c8; font-size: 12px; }
+  .page-title { color: white; font-size: 1.7rem; font-weight: 700; }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .user-name { color: white; font-size: 0.95rem; font-weight: 600; }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: #c8a87a; border: 2px solid #555;
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* MENU SIDE */
+  .menu-btn {
+    position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+    background: #1a1f3a; color: white; font-size: 12px;
+    padding: 12px 8px; border-radius: 0 8px 8px 0;
+    cursor: pointer; display: flex; align-items: center; gap: 5px;
+    z-index: 100; text-decoration: none; writing-mode: horizontal-tb;
+  }
+
+  /* MAIN */
+  main { max-width: 1300px; margin: 24px auto; padding: 0 16px; }
+  .content-card {
+    background: white; border-radius: 20px; padding: 28px 24px 40px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .section-title { color: #c0392b; font-size: 1.15rem; font-weight: 700; margin-bottom: 18px; }
+
+  /* GRIDS */
+  .modules-grid, .cursus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .module-card, .cursus-card {
+    border-radius: 18px; min-height: 120px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px; cursor: pointer; transition: background 0.2s;
+    padding: 18px 10px; text-decoration: none; position: relative;
+  }
+  .module-card { background: #eef0f8; }
+  .module-card:hover { background: #dde0ef; }
+  .cursus-card { background: #fce8f0; }
+  .cursus-card:hover { background: #f5c5d8; }
+
+  .module-card .icon, .cursus-card .icon { font-size: 1.8rem; }
+  .module-card .icon { color: #7a85b8; }
+  .cursus-card .icon { color: #a0306a; }
+  .module-card .label, .cursus-card .label { font-size: 0.83rem; color: #333; text-align: center; font-weight: 500; }
+  .cursus-card .sublabel { font-size: 0.7rem; color: #a0306a; text-align: center; }
+  .cursus-card .aeh-label { font-size: 1.3rem; font-weight: 700; color: #a0306a; }
+  .ext-icon { position: absolute; top: 10px; right: 10px; font-size: 0.7rem; color: #aaa; }
+
+  /* BOTTOM SECTIONS — 2 cols on desktop, 1 col on mobile */
+  .bottom-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 32px;
+  }
+  .section-block { padding: 6px 0; }
+  .section-block-title { color: #c0392b; font-size: 1.2rem; font-weight: 600; margin-bottom: 16px; text-align: center; }
+
+  /* ACTUS */
+  .actu-item {
+    background: white; border: 1px solid #f0e0e8; border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 8px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .actu-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+  .actu-title { font-size: 0.87rem; font-weight: 700; color: #222; }
+  .actu-date { font-size: 0.75rem; color: #999; margin-top: 2px; }
+
+  /* COURS */
+  .search-bar {
+    display: flex; align-items: center; border: 1px solid #ddd; border-radius: 8px;
+    padding: 8px 12px; gap: 8px; margin-bottom: 10px; color: #bbb; font-size: 0.88rem;
+  }
+  .cours-item {
+    background: white; border: 1px solid #f0e0e8; border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 7px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .cours-info .cours-name { font-size: 0.85rem; font-weight: 600; color: #222; }
+  .cours-info .cours-date { font-size: 0.74rem; color: #999; margin-top: 2px; }
+  .cours-badge {
+    background: #fce8f0; color: #c0392b; border-radius: 50%;
+    width: 34px; height: 34px; min-width: 34px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 700;
+  }
+
+  /* BUTTONS */
+  .btn-pink {
+    background: #a0306a; color: white; border: none;
+    border-radius: 30px; padding: 11px 24px;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+  }
+  .btn-pink:hover { background: #8a2560; }
+  .btn-center { text-align: center; }
+
+  /* FOOTER */
+  footer {
+    background: #2a2a2a; color: #ccc; text-align: center;
+    padding: 28px 16px; margin-top: 32px; font-size: 0.8rem; line-height: 1.6;
+  }
+  .social-icons { display: flex; gap: 14px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .social-icons a { color: white; text-decoration: none; font-size: 1.3rem; }
+  footer a { color: #ccc; }
+
+  .aide-btn {
+    position: fixed; bottom: 20px; right: 16px;
+    background: white; border: 1px solid #ddd; border-radius: 20px;
+    padding: 7px 14px; font-size: 0.88rem; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    header { padding: 0 12px; min-height: 64px; }
+    .logo-icon { width: 44px; height: 44px; }
+    .page-title { font-size: 1.3rem; }
+    .user-name { display: none; }
+    .avatar { width: 38px; height: 38px; }
+
+    .menu-btn { display: none; }
+
+    main { margin: 14px auto; padding: 0 10px; }
+    .content-card { padding: 18px 14px 30px; border-radius: 16px; }
+
+    .modules-grid, .cursus-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .module-card, .cursus-card { min-height: 100px; padding: 14px 8px; border-radius: 14px; }
+
+    .bottom-sections { grid-template-columns: 1fr; gap: 20px; }
+
+    .btn-pink { font-size: 0.85rem; padding: 10px 18px; }
+    .btn-pink[style*="width:100%"] { font-size: 0.82rem; }
+  }
+
+  @media (max-width: 400px) {
+    .modules-grid, .cursus-grid { grid-template-columns: repeat(2, 1fr); }
+    .module-card .icon, .cursus-card .icon { font-size: 1.5rem; }
+    .module-card .label, .cursus-card .label { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <text x="2" y="22" font-size="18" font-weight="900" fill="#1a1f3a">HEL</text>
+        <text x="2" y="38" font-size="18" font-weight="900" fill="#1a1f3a">Mo</text>
+        <circle cx="46" cy="12" r="5" fill="#e74c8b"/>
+        <circle cx="54" cy="18" r="4" fill="#c0392b"/>
+        <circle cx="50" cy="26" r="3" fill="#9b2d7a"/>
+        <text x="2" y="54" font-size="7" fill="#555">Haute École</text>
+        <text x="2" y="61" font-size="7" fill="#555">Libre Mosane</text>
+      </svg>
+    </div>
+    <div>
+      <div class="helmo-back">&#8249; helmo.be</div>
+      <div class="page-title">Mon espace</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="user-name">Achille</span>
+    <div class="avatar">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="20" cy="34" rx="13" ry="9" fill="#c8956c"/>
+        <circle cx="20" cy="14" r="7" fill="#d4a574"/>
+        <rect x="14" y="8" width="12" height="6" rx="2" fill="#4a3020"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<a class="menu-btn" href="#">&#9776; Menu</a>
+
+<main>
+  <div class="content-card">
+
+    <div class="section-title">Mes modules</div>
+    <div class="modules-grid">
+      <a class="module-card" href="#"><span class="icon">📅</span><span class="label">Mon horaire</span></a>
+      <a class="module-card" href="#"><span class="ext-icon">↗</span><span class="icon">✉️</span><span class="label">Mes e-mails</span></a>
+      <a class="module-card" href="#"><span class="icon">👤</span><span class="label">Répertoire</span></a>
+      <a class="module-card" href="#"><span class="icon">📚</span><span class="label">Bibliothèques</span></a>
+      <a class="module-card" href="#"><span class="icon">📌</span><span class="label">Mes événements</span></a>
+    </div>
+
+    <div class="section-title">Mon cursus</div>
+    <div class="cursus-grid">
+      <a class="cursus-card" href="mon_parcours_academique.html">
+        <span class="icon">🎓</span>
+        <span class="label">Mon parcours académique</span>
+        <span class="sublabel">PAE | résultats | réinscription</span>
+      </a>
+      <a class="cursus-card" href="#">
+        <span class="icon">📄</span>
+        <span class="label">Mes attestations</span>
+        <span class="sublabel">Progressivement remplacé par 'Mes documents'</span>
+      </a>
+      <a class="cursus-card" href="#">
+        <span class="icon">➡️</span>
+        <span class="label">Mes documents</span>
+        <span class="sublabel">Déposer ou obtenir un document</span>
+      </a>
+      <a class="cursus-card" href="#">
+        <span class="icon" style="color:#c0392b;">€</span>
+        <span class="label">Mes factures</span>
+      </a>
+      <a class="cursus-card" href="#">
+        <span class="aeh-label">AEH</span>
+        <span class="label">Association des étudiants</span>
+      </a>
+    </div>
+
+    <div class="bottom-sections">
+      <!-- ACTUS -->
+      <div class="section-block">
+        <div class="section-block-title">Actus</div>
+        <div class="actu-item"><span class="actu-icon">⚠️</span><div><div class="actu-title">REINSCRIPTION pour l'année 2026-2027</div><div class="actu-date">Publié il y a 5 jours</div></div></div>
+        <div class="actu-item"><span class="actu-icon">⚠️</span><div><div class="actu-title">Inscription à la deuxième session</div><div class="actu-date">Publié il y a 9 jours</div></div></div>
+        <div class="actu-item"><span class="actu-icon">📰</span><div><div class="actu-title">Des bouchons d'oreille pour tous les étudiants de HELMo</div><div class="actu-date">Publié il y a 11 jours</div></div></div>
+        <div class="actu-item"><span class="actu-icon">📰</span><div><div class="actu-title">Et après cette session ?</div><div class="actu-date">Publié il y a 12 jours</div></div></div>
+        <div class="actu-item"><span class="actu-icon">📰</span><div><div class="actu-title">Fermeture estivale (3 juillet – 10 août) : une action importante avant de partir</div><div class="actu-date">Publié il y a 13 jours</div></div></div>
+        <div class="actu-item"><span class="actu-icon">📰</span><div><div class="actu-title">Accompagnement péda : TON retour d'expérience</div><div class="actu-date">Publié il y a 13 jours</div></div></div>
+        <div class="actu-item"><span class="actu-icon">⚡</span><div><div class="actu-title">HELM'Écoute : une nouvelle plateforme d'information, d'écoute et d'accompagnement</div><div class="actu-date">Publié il y a 21 jours</div></div></div>
+        <div class="actu-item"><span class="actu-icon">📰</span><div><div class="actu-title">Informations importantes – Session de juin 25 26 : Résultats, consultation des copies, etc.</div><div class="actu-date">Publié il y a 29 jours</div></div></div>
+        <div class="actu-item"><span class="actu-icon">⚡</span><div><div class="actu-title">Mise à jour - plates-formes pédagogiques</div><div class="actu-date">Publié il y a 33 jours</div></div></div>
+        <div class="actu-item"><span class="actu-icon">📰</span><div><div class="actu-title">Tu ne présenteras peut-être pas cette session comme prévu…prépare la suite</div><div class="actu-date">Publié il y a 35 jours</div></div></div>
+        <div class="btn-center"><button class="btn-pink">📰 Toute mon actualité</button></div>
+      </div>
+
+      <!-- COURS EN LIGNE -->
+      <div class="section-block">
+        <div class="section-block-title">Cours en ligne</div>
+        <div class="search-bar">🔍 Recherche</div>
+        <div class="cours-item"><div class="cours-info"><div class="cours-name">IN - Bloc1 - UE07 - Anglais</div><div class="cours-date">Dernier accès il y a 21 jours.</div></div><div class="cours-badge">TE</div></div>
+        <div class="cours-item"><div class="cours-info"><div class="cours-name">IN - Bloc1 - UE07 - Anglais - Evaluation</div><div class="cours-date">Dernier accès il y a 21 jours.</div></div><div class="cours-badge">TE</div></div>
+        <div class="cours-item"><div class="cours-info"><div class="cours-name">IN - Bloc1 - UE09 - Activité intégrative</div><div class="cours-date">Dernier accès il y a 22 jours.</div></div><div class="cours-badge">TE</div></div>
+        <div class="cours-item"><div class="cours-info"><div class="cours-name">IN - Bloc1 - UE09 - Algorithmique</div><div class="cours-date">Dernier accès il y a 26 jours.</div></div><div class="cours-badge">TE</div></div>
+        <div class="cours-item"><div class="cours-info"><div class="cours-name">IN - Bloc1 - UE08 - e-Business</div><div class="cours-date">Dernier accès il y a 27 jours.</div></div><div class="cours-badge">TE</div></div>
+        <div class="cours-item"><div class="cours-info"><div class="cours-name">IN - Bloc1 - UE06 - Développement web</div><div class="cours-date">Dernier accès il y a 27 jours.</div></div><div class="cours-badge">TE</div></div>
+        <div class="cours-item"><div class="cours-info"><div class="cours-name">IN - Bloc1 - UE09 - Programmation orientée objet</div><div class="cours-date">Dernier accès il y a 28 jours.</div></div><div class="cours-badge">TE</div></div>
+        <div class="cours-item"><div class="cours-info"><div class="cours-name">IN - Bloc1 - UE03 - Analyse</div><div class="cours-date">Dernier accès il y a 29 jours.</div></div><div class="cours-badge">TE</div></div>
+        <div class="cours-item"><div class="cours-info"><div class="cours-name">IN - Bloc1 - UE04 - Mathématiques appliquées à l'informatique 1 (Q2)</div><div class="cours-date">Dernier accès il y a 33 jours.</div></div><div class="cours-badge">TE</div></div>
+        <div class="cours-item" style="background:#fce8f0;"><div class="cours-info"><div class="cours-name">IN - BLOC1 - UE08- Organisation du secteur de l'informatique</div><div class="cours-date">Dernier accès il y a 34 jours.</div></div><div class="cours-badge" style="color:#c0392b;font-weight:800;">TE</div></div>
+        <button class="btn-pink" style="width:100%;justify-content:center;">&#709; Afficher les 13 cours restants</button>
+        <div class="btn-center"><button class="btn-pink" style="margin-top:10px;">🖥️ Mon e-learning</button></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="social-icons">
+    <a href="#">f</a><a href="#">in</a><a href="#">V</a><a href="#">📷</a><a href="#">🔊</a>
+  </div>
+  <p><strong>HELMo - Haute École Libre Mosane</strong> | 2026 | Tous droits réservés | <a href="#">Kit média</a> | Politiques : <a href="#">confidentialité</a>, <a href="#">cookies</a> | <a href="#">vieprivee@helmo.be</a></p>
+</footer>
+
+<div class="aide-btn">Aide ?</div>
+</body>
+</html>

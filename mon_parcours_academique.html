@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon espace HELMo - Mon parcours académique</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f7; min-height: 100vh; }
+
+  header {
+    background: #1a1f3a; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between; min-height: 80px;
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .logo-icon {
+    width: 56px; height: 56px; background: white;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    padding: 4px; flex-shrink: 0;
+  }
+  .helmo-back { color: #aab0c8; font-size: 12px; }
+  .page-title { color: white; font-size: 1.7rem; font-weight: 700; }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .user-name { color: white; font-size: 0.95rem; font-weight: 600; }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: #c8a87a; border: 2px solid #555;
+    overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  .menu-btn {
+    position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+    background: #1a1f3a; color: white; font-size: 12px;
+    padding: 12px 8px; border-radius: 0 8px 8px 0;
+    cursor: pointer; display: flex; align-items: center; gap: 5px;
+    z-index: 100; text-decoration: none;
+  }
+
+  main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+  .content-card {
+    background: white; border-radius: 20px; padding: 28px 24px 40px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .breadcrumb { font-size: 0.9rem; margin-bottom: 24px; line-height: 1.6; }
+  .breadcrumb a { color: #c0392b; text-decoration: none; font-weight: 600; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { color: #333; font-weight: 600; }
+
+  .info-box {
+    border: 1px solid #dde; border-radius: 10px;
+    padding: 18px 20px; margin-bottom: 28px; background: #fafbff;
+  }
+  .info-box-title {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.92rem; font-weight: 600; color: #333; margin-bottom: 10px;
+  }
+  .info-box ul { padding-left: 18px; }
+  .info-box ul li { font-size: 0.88rem; color: #333; margin-bottom: 6px; line-height: 1.55; }
+  .info-box ul li a { color: #c0392b; font-weight: 700; }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .nav-card {
+    background: #fce8f0; border-radius: 18px;
+    min-height: 130px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px; cursor: pointer; transition: background 0.2s;
+    padding: 22px 14px; text-decoration: none;
+  }
+  .nav-card:hover { background: #f5c5d8; }
+  .nav-card .icon { font-size: 1.9rem; color: #a0306a; }
+  .nav-card .label { font-size: 0.87rem; color: #333; text-align: center; font-weight: 600; }
+  .nav-card .sublabel { font-size: 0.74rem; color: #a0306a; text-align: center; }
+
+  footer {
+    background: #2a2a2a; color: #ccc; text-align: center;
+    padding: 28px 16px; margin-top: 32px; font-size: 0.8rem; line-height: 1.6;
+  }
+  .social-icons { display: flex; gap: 14px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .social-icons a { color: white; text-decoration: none; font-size: 1.3rem; }
+  footer a { color: #ccc; }
+
+  .aide-btn {
+    position: fixed; bottom: 20px; right: 16px;
+    background: white; border: 1px solid #ddd; border-radius: 20px;
+    padding: 7px 14px; font-size: 0.88rem; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    header { padding: 0 12px; min-height: 64px; }
+    .logo-icon { width: 44px; height: 44px; }
+    .page-title { font-size: 1.3rem; }
+    .user-name { display: none; }
+    .avatar { width: 38px; height: 38px; }
+    .menu-btn { display: none; }
+
+    main { margin: 14px auto; padding: 0 10px; }
+    .content-card { padding: 18px 14px 28px; border-radius: 16px; }
+
+    .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .nav-card { min-height: 110px; padding: 16px 10px; border-radius: 14px; }
+    .nav-card .icon { font-size: 1.6rem; }
+    .nav-card .label { font-size: 0.8rem; }
+  }
+
+  @media (max-width: 360px) {
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <text x="2" y="22" font-size="18" font-weight="900" fill="#1a1f3a">HEL</text>
+        <text x="2" y="38" font-size="18" font-weight="900" fill="#1a1f3a">Mo</text>
+        <circle cx="46" cy="12" r="5" fill="#e74c8b"/>
+        <circle cx="54" cy="18" r="4" fill="#c0392b"/>
+        <circle cx="50" cy="26" r="3" fill="#9b2d7a"/>
+        <text x="2" y="54" font-size="7" fill="#555">Haute École</text>
+        <text x="2" y="61" font-size="7" fill="#555">Libre Mosane</text>
+      </svg>
+    </div>
+    <div>
+      <div class="helmo-back">&#8249; helmo.be</div>
+      <div class="page-title">Mon espace</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="user-name">Achille</span>
+    <div class="avatar">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="20" cy="34" rx="13" ry="9" fill="#c8956c"/>
+        <circle cx="20" cy="14" r="7" fill="#d4a574"/>
+        <rect x="14" y="8" width="12" height="6" rx="2" fill="#4a3020"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<a class="menu-btn" href="#">&#9776; Menu</a>
+
+<main>
+  <div class="content-card">
+
+    <div class="breadcrumb">
+      <a href="mon_espace.html">Tableau de bord</a>
+      <span> &gt; Mon parcours académique</span>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-title"><span>ℹ️</span> À propos de cette page</div>
+      <p style="font-size:0.88rem;color:#333;margin-bottom:10px;">C'est ici que tu visualises et gères ton parcours académique :</p>
+      <ul>
+        <li>Finalise et signe ton PAE en début d'année.</li>
+        <li>Consulte tes résultats. <strong>Attention : <a href="#">Nouvelle procédure depuis 2025-2026</a>.</strong></li>
+        <li>En fin d'année, inscris-toi à la seconde session et/ou à l'année académique suivante.</li>
+        <li>Via "Evaluation des enseignements", participe aux enquêtes sur tes cours dans le cadre de l'évaluation des enseignements par les étudiants.</li>
+      </ul>
+    </div>
+
+    <div class="cards-grid">
+      <a class="nav-card" href="mes_inscriptions.html">
+        <span class="icon">📝</span>
+        <span class="label">Mes inscriptions</span>
+        <span class="sublabel">Consulte l'état de ton parcours</span>
+      </a>
+      <a class="nav-card" href="#">
+        <span class="icon">📋</span>
+        <span class="label">Evaluation des enseignements</span>
+        <span class="sublabel">Anciennement 'Mon PAE'</span>
+      </a>
+      <a class="nav-card" href="#">
+        <span class="icon">🎁</span>
+        <span class="label">Mes anciens bulletins</span>
+        <span class="sublabel">Avant 2025</span>
+      </a>
+      <a class="nav-card" href="#">
+        <span class="icon">↔️</span>
+        <span class="label">M'inscrire dans une autre formation</span>
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="social-icons">
+    <a href="#">f</a><a href="#">in</a><a href="#">V</a><a href="#">📷</a><a href="#">🔊</a>
+  </div>
+  <p><strong>HELMo - Haute École Libre Mosane</strong> | 2026 | Tous droits réservés | <a href="#">Kit média</a> | Politiques : <a href="#">confidentialité</a>, <a href="#">cookies</a> | <a href="#">vieprivee@helmo.be</a></p>
+</footer>
+
+<div class="aide-btn">Aide ?</div>
+</body>
+</html>

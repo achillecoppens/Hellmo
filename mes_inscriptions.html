@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon espace HELMo - Mes inscriptions</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f7; min-height: 100vh; }
+
+  header {
+    background: #1a1f3a; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between; min-height: 80px;
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .logo-icon {
+    width: 56px; height: 56px; background: white;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    padding: 4px; flex-shrink: 0;
+  }
+  .helmo-back { color: #aab0c8; font-size: 12px; }
+  .page-title { color: white; font-size: 1.7rem; font-weight: 700; }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .user-name { color: white; font-size: 0.95rem; font-weight: 600; }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: #c8a87a; border: 2px solid #555;
+    overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  .menu-btn {
+    position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+    background: #1a1f3a; color: white; font-size: 12px;
+    padding: 12px 8px; border-radius: 0 8px 8px 0;
+    cursor: pointer; display: flex; align-items: center; gap: 5px;
+    z-index: 100; text-decoration: none;
+  }
+
+  main { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
+  .content-card {
+    background: white; border-radius: 20px; padding: 28px 24px 40px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .breadcrumb { font-size: 0.88rem; margin-bottom: 22px; line-height: 1.7; }
+  .breadcrumb a { color: #c0392b; text-decoration: none; font-weight: 600; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { color: #333; font-weight: 600; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .tab {
+    padding: 9px 20px; border-radius: 24px; font-size: 0.87rem;
+    cursor: pointer; background: #f3e8f0; color: #555; border: none;
+    font-weight: 500; text-decoration: none; white-space: nowrap;
+  }
+  .tab.active { background: #a0306a; color: white; font-weight: 600; }
+  .tab:hover:not(.active) { background: #e8d0e0; }
+
+  .btn-reinscription {
+    background: #a0306a; color: white; border: none;
+    border-radius: 30px; padding: 11px 26px;
+    font-size: 0.92rem; font-weight: 700; cursor: pointer;
+    display: inline-block; margin-bottom: 24px;
+  }
+  .btn-reinscription:hover { background: #8a2560; }
+
+  /* INFO FIELDS */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 32px;
+    margin-bottom: 24px;
+  }
+  .info-field { font-size: 0.88rem; color: #444; line-height: 1.6; }
+  .info-field strong { color: #111; }
+
+  .pae-btn {
+    display: inline-block; border: 1px solid #bbb;
+    border-radius: 6px; padding: 5px 14px;
+    font-size: 0.82rem; cursor: pointer; color: #333;
+    margin-top: 6px; background: white; text-decoration: none;
+  }
+
+  /* TABLE */
+  .table-section { margin-top: 26px; }
+  .table-wrapper {
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid #e8e0ec; margin-bottom: 16px;
+    overflow-x: auto; /* horizontal scroll on mobile */
+    -webkit-overflow-scrolling: touch;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 560px; }
+  thead tr { background: #a0306a; color: white; }
+  thead th {
+    padding: 12px 10px; text-align: left;
+    font-weight: 600; font-size: 0.8rem; white-space: nowrap;
+  }
+  thead th .sort-icon { font-size: 0.68rem; margin-left: 3px; opacity: 0.8; }
+  tbody tr { border-bottom: 1px solid #f0e8f0; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #fdf5f8; }
+  tbody td { padding: 11px 10px; color: #222; vertical-align: middle; }
+  .check-icon { display: inline-block; width: 22px; height: 22px; vertical-align: middle; }
+  .dash { color: #aaa; }
+
+  /* COURS ISOLES */
+  .cours-isoles-btn {
+    border: 1px solid #ccc; border-radius: 8px;
+    padding: 6px 14px; font-size: 0.83rem;
+    cursor: pointer; background: white; color: #333;
+    margin-bottom: 14px; display: inline-block;
+  }
+  .empty-table {
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid #e8e0ec;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+  .empty-table table { min-width: 560px; }
+  .empty-table thead tr { background: #a0306a; color: white; }
+  .empty-table thead th { padding: 12px 10px; font-size: 0.8rem; font-weight: 600; }
+  .empty-row td { padding: 14px 10px; color: #888; font-size: 0.86rem; }
+
+  footer {
+    background: #2a2a2a; color: #ccc; text-align: center;
+    padding: 28px 16px; margin-top: 32px; font-size: 0.8rem; line-height: 1.6;
+  }
+  .social-icons { display: flex; gap: 14px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .social-icons a { color: white; text-decoration: none; font-size: 1.3rem; }
+  footer a { color: #ccc; }
+
+  .aide-btn {
+    position: fixed; bottom: 20px; right: 16px;
+    background: white; border: 1px solid #ddd; border-radius: 20px;
+    padding: 7px 14px; font-size: 0.88rem; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    header { padding: 0 12px; min-height: 64px; }
+    .logo-icon { width: 44px; height: 44px; }
+    .page-title { font-size: 1.3rem; }
+    .user-name { display: none; }
+    .avatar { width: 38px; height: 38px; }
+    .menu-btn { display: none; }
+
+    main { margin: 14px auto; padding: 0 10px; }
+    .content-card { padding: 16px 12px 26px; border-radius: 16px; }
+
+    .breadcrumb { font-size: 0.82rem; }
+
+    .tabs { gap: 4px; }
+    .tab { padding: 8px 14px; font-size: 0.82rem; }
+
+    /* Stack info fields to 1 col on small screens */
+    .info-grid { grid-template-columns: 1fr; gap: 10px; }
+
+    /* Tables scroll horizontally — label helps user know */
+    .table-wrapper, .empty-table {
+      border-radius: 10px;
+    }
+    .table-wrapper::before {
+      content: '← Faire défiler →';
+      display: block;
+      font-size: 0.72rem;
+      color: #aaa;
+      text-align: center;
+      padding: 4px 0;
+      background: #fdf5f8;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .btn-reinscription { padding: 10px 20px; font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <text x="2" y="22" font-size="18" font-weight="900" fill="#1a1f3a">HEL</text>
+        <text x="2" y="38" font-size="18" font-weight="900" fill="#1a1f3a">Mo</text>
+        <circle cx="46" cy="12" r="5" fill="#e74c8b"/>
+        <circle cx="54" cy="18" r="4" fill="#c0392b"/>
+        <circle cx="50" cy="26" r="3" fill="#9b2d7a"/>
+        <text x="2" y="54" font-size="7" fill="#555">Haute École</text>
+        <text x="2" y="61" font-size="7" fill="#555">Libre Mosane</text>
+      </svg>
+    </div>
+    <div>
+      <div class="helmo-back">&#8249; helmo.be</div>
+      <div class="page-title">Mon espace</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="user-name">Achille</span>
+    <div class="avatar">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="20" cy="34" rx="13" ry="9" fill="#c8956c"/>
+        <circle cx="20" cy="14" r="7" fill="#d4a574"/>
+        <rect x="14" y="8" width="12" height="6" rx="2" fill="#4a3020"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<a class="menu-btn" href="#">&#9776; Menu</a>
+
+<main>
+  <div class="content-card">
+
+    <div class="breadcrumb">
+      <a href="mon_espace.html">Tableau de bord</a>
+      <span> &gt; </span>
+      <a href="mon_parcours_academique.html">Mon parcours académique</a>
+      <span> &gt; </span>
+      <a href="#">Mes inscriptions</a>
+      <span> &gt; Signalétique</span>
+    </div>
+
+    <div class="tabs">
+      <a class="tab active" href="#">Fiche inscription</a>
+      <a class="tab" href="#">Mes évaluations</a>
+      <a class="tab" href="#">Mes notes</a>
+    </div>
+
+    <button class="btn-reinscription">Me réinscrire</button>
+
+    <div class="info-grid">
+      <div class="info-field">Année académique : <strong>2025-2026</strong></div>
+      <div class="info-field">Formation : <strong>I - Informatique, développement d'applications (2025-2026)</strong></div>
+      <div class="info-field">Type d'inscription : <strong>Régulière (Bachelier)</strong></div>
+      <div class="info-field">Programme d'études : <strong>Informatique, orientation développement d'applications</strong></div>
+      <div class="info-field">Crédits PAE : <strong>60</strong></div>
+    </div>
+
+    <div><a class="pae-btn" href="#">Mon PAE</a></div>
+
+    <div class="table-section">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Code <span class="sort-icon">⇅</span></th>
+              <th>Intitulé <span class="sort-icon">⇅</span></th>
+              <th>Q1 <span class="sort-icon">⇅</span></th>
+              <th>Q2 <span class="sort-icon">⇅</span></th>
+              <th>Q3 <span class="sort-icon">⇅</span></th>
+              <th>Note finale <span class="sort-icon">⇅</span></th>
+              <th>Est bloc 1 <span class="sort-icon">⇅</span></th>
+              <th>Est UES <span class="sort-icon">⇅</span></th>
+              <th>Crédits <span class="sort-icon">⇅</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>19-3IG01</td><td>UE1 Programmation de base</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td><span class="dash">-</span></td><td>13</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>10</td></tr>
+            <tr><td>19-3IG04</td><td>UE35 Techniques de communication</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td><span class="dash">-</span></td><td>10</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>2</td></tr>
+            <tr><td>19-3IG05</td><td>UE4 Mathématiques appliquées à l'informatique1</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>10</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>6</td></tr>
+            <tr><td>19-3IG06</td><td>UE5 Bases de données</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>11</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>5</td></tr>
+            <tr><td>19-3IG07</td><td>UE6 Développement web</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>14</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>5</td></tr>
+            <tr><td>19-3IG09</td><td>UE8 E-Business &amp; IA</td><td><span class="dash">-</span></td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>10</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>4</td></tr>
+            <tr><td>19-3IG10</td><td>UE9 Programmation intermédiaire</td><td><span class="dash">-</span></td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>12</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>15</td></tr>
+            <tr><td>19-3IG37</td><td>UE37 Compétences numériques</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td><span class="dash">-</span></td><td>13</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>1</td></tr>
+            <tr><td>19-3IG38</td><td>UE2 Architecture des ordinateurs</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td><span class="dash">-</span></td><td>12</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>4</td></tr>
+            <tr><td>19-3IG39</td><td>UE3 Conception d'applications 1</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>11</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>5</td></tr>
+            <tr><td>19-3IG40</td><td>UE7 Anglais</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td><span class="dash">-</span></td><td>13</td><td><svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" stroke="#4caf50" stroke-width="2" fill="white"/><path d="M6.5 12.5l3.5 3.5 7-7" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><span class="dash">-</span></td><td>3</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:22px;">
+        <div class="cours-isoles-btn">Mes cours isolés</div>
+        <div class="empty-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Code <span class="sort-icon">⇅</span></th>
+                <th>Intitulé <span class="sort-icon">⇅</span></th>
+                <th>Q1 <span class="sort-icon">⇅</span></th>
+                <th>Q2 <span class="sort-icon">⇅</span></th>
+                <th>Q3 <span class="sort-icon">⇅</span></th>
+                <th>Note finale <span class="sort-icon">⇅</span></th>
+                <th>Est bloc 1 <span class="sort-icon">⇅</span></th>
+                <th>Est UES <span class="sort-icon">⇅</span></th>
+                <th>Crédits <span class="sort-icon">⇅</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="empty-row"><td colspan="9">Aucune donnée présente</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="social-icons">
+    <a href="#">f</a><a href="#">in</a><a href="#">V</a><a href="#">📷</a><a href="#">🔊</a>
+  </div>
+  <p><strong>HELMo - Haute École Libre Mosane</strong> | 2026 | Tous droits réservés | <a href="#">Kit média</a> | Politiques : <a href="#">confidentialité</a>, <a href="#">cookies</a> | <a href="#">vieprivee@helmo.be</a></p>
+</footer>
+
+<div class="aide-btn">Aide ?</div>
+</body>
+</html>
